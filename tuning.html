@@ -1,0 +1,186 @@
+<!DOCTYPE html><html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full Tuning Inventario</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0d0d0d;
+      color: #e0e0e0;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    h1, h2 {
+      text-align: center;
+      color: #00e676;
+    }
+    table {
+      width: 100%;
+      max-width: 900px;
+      margin: 20px auto;
+      border-collapse: collapse;
+      background: #161616;
+      border: 1px solid #2b2b2b;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    }
+    th, td {
+      border: 1px solid #2b2b2b;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #00e676;
+      color: #000;
+    }
+    tr:nth-child(even) {
+      background-color: #1c1c1c;
+    }
+    input[type="number"] {
+      width: 80px;
+      padding: 5px;
+      background: #0d0d0d;
+      color: #00e676;
+      border: 1px solid #00e676;
+      border-radius: 5px;
+      text-align: center;
+    }
+    .ok {
+      color: #00e676;
+      font-weight: bold;
+    }
+    .faltante {
+      color: #ff5252;
+      font-weight: bold;
+    }
+    #lugares {
+      max-width: 900px;
+      margin: 18px auto 60px;
+      background:#161616;
+      border:1px solid #2b2b2b;
+      padding:14px;
+      border-radius:10px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.4);
+    }
+    #lugares h2 {
+      margin:0 0 10px;
+      color:#00e676;
+      text-align:center;
+    }
+    #lugares p {
+      text-align:center;
+      margin:0 0 14px;
+      opacity:0.9;
+    }
+    #lugares .cards {
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:center;
+    }
+    #lugares .card {
+      flex:1 1 280px;
+      min-width:220px;
+      background:#0d0d0d;
+      border:1px solid #00e676;
+      padding:12px;
+      border-radius:8px;
+      color:#e0e0e0;
+      transition: transform 0.2s;
+    }
+    #lugares .card:hover {
+      transform: scale(1.05);
+      cursor: pointer;
+    }
+    #lugares .card div:first-child {
+      font-size:18px;
+      font-weight:700;
+      margin-bottom:6px;
+      color:#00e676;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚙️Full Tuning Inventario⚙️</h1>  <table>
+    <thead>
+      <tr>
+        <th>Material</th>
+        <th>Cantidad Necesaria</th>
+        <th>Cantidad que Tienes</th>
+        <th>Faltante</th>
+      </tr>
+    </thead>
+    <tbody id="tabla-materiales">
+      <tr><td>Acero</td><td>260</td><td><input type="number" value="0" min="0"></td><td></td></tr>
+      <tr><td>Metal Chatarra</td><td>420</td><td><input type="number" value="0" min="0"></td><td></td></tr>
+      <tr><td>Goma</td><td>660</td><td><input type="number" value="0" min="0"></td><td></td></tr>
+      <tr><td>Plástico</td><td>510</td><td><input type="number" value="0" min="0"></td><td></td></tr>
+      <tr><td>Lingotes de Plata</td><td>480</td><td><input type="number" value="0" min="0"></td><td></td></tr>
+      <tr><td>Lingotes de Oro</td><td>270</td><td><input type="number" value="0" min="0"></td><td></td></tr>
+      <tr><td>Hierro</td><td>120</td><td><input type="number" value="0" min="0"></td><td></td></tr>
+      <tr><td>Aluminio</td><td>175</td><td><input type="number" value="0" min="0"></td><td></td></tr>
+      <tr><td>Cobre</td><td>510</td><td><input type="number" value="0" min="0"></td><td></td></tr>
+    </tbody>
+  </table>  <hr style="margin:24px auto;max-width:900px;border:none;border-top:1px solid #00e676;">  <section id="lugares">
+    <h2>📍 Lugares donde se consiguen cada material</h2>
+    <p>Tocá cualquier tarjeta para copiar la descripción y usarla en el juego o en tu servidor.</p><div class="cards">
+  <div class="card" data-text="Lingotes de Oro y de Plata — Bacheando en el Río">
+    <div>💰 Lingotes (Oro y Plata)</div>
+    <div>Bacheando en el <strong>Río</strong>.</div>
+  </div>
+  <div class="card" data-text="Acero, Metal Chatarra, Goma y Plástico — Haciendo ChopChops">
+    <div>🔧 ChopChops</div>
+    <div><strong>Acero</strong>, <strong>Metal Chatarra</strong>, <strong>Goma</strong> y <strong>Plástico</strong> — obtenidos haciendo <em>ChopChops</em>.</div>
+  </div>
+  <div class="card" data-text="Aluminio — Bacheando en el Río o cambiando bonos por latas">
+    <div>🥫 Aluminio</div>
+    <div>Se consigue <strong>bacheando en el río</strong> o cambiando bonos por latas.</div>
+  </div>
+  <div class="card" data-text="Hierro y Cobre — En la mina">
+    <div>⛏️ Mina</div>
+    <div><strong>Hierro</strong> y <strong>Cobre</strong> — se extraen en la <em>mina</em>.</div>
+  </div>
+</div>
+<p style="text-align:center;margin-top:12px;color:#bbb;">By Erebuska</p>
+
+  </section>  <script>
+    function actualizarFaltantes() {
+      const filas = document.querySelectorAll("#tabla-materiales tr");
+      filas.forEach(fila => {
+        const necesaria = parseInt(fila.children[1].textContent);
+        const input = fila.children[2].querySelector("input");
+        const tienes = parseInt(input.value);
+        const faltanteCell = fila.children[3];
+        if (tienes >= necesaria) {
+          faltanteCell.textContent = "✓";
+          faltanteCell.className = "✓";
+        } else {
+          faltanteCell.textContent = necesaria - tienes;
+          faltanteCell.className = "faltante";
+        }
+      });
+    }
+
+    document.querySelectorAll("#tabla-materiales input").forEach(input => {
+      input.addEventListener("input", actualizarFaltantes);
+    });
+    actualizarFaltantes();
+
+    document.querySelectorAll('#lugares .card').forEach(card => {
+      card.addEventListener('click', async () => {
+        const text = card.dataset.text;
+        try {
+          await navigator.clipboard.writeText(text);
+          const orig = card.innerHTML;
+          card.innerHTML = '<div style="color:#00e676;font-weight:700">Copiado ✔</div>';
+          setTimeout(() => { card.innerHTML = orig; }, 900);
+        } catch (e) {
+          alert('No se pudo copiar automáticamente. Copiá manualmente.');
+        }
+      });
+    });
+  </script></body>
+</html>
